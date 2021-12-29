@@ -1,23 +1,21 @@
-# Wenn irgendein Spieler im Umkreis von 150 Metern den Auslöser der tellraw-Nachricht aktiviert hat, wird die Größen-Variable mal zwei gerechnet, wenn der Wert eins war, bei minus eins wird er durch zwei geteilt.
-execute if entity @a[distance=..150,scores={PZLaUIr.1Gross=1}] if score #VarLaUIr.1Groesse PZLaUIr.1Gross matches ..1023 run scoreboard players operation #VarLaUIr.1Groesse PZLaUIr.1Gross *= #KonstLaUIr.1ZWEI PZLaUIr.1Gross
-execute if entity @a[distance=..150,scores={PZLaUIr.1Gross=-1}] if score #VarLaUIr.1Groesse PZLaUIr.1Gross matches 8.. run scoreboard players operation #VarLaUIr.1Groesse PZLaUIr.1Gross /= #KonstLaUIr.1ZWEI PZLaUIr.1Gross
+# Wenn der Spieler den Rüstungsständer ausgewählt hat, erhält er ein Etikett.
+tag @a[nbt={SelectedItem:{tag:{EigLaUIr.1Ausloeser:true} } }] add EtiLaUIr.1Ausgewaehlt
 
-# Wenn die Größen-Variable exisitert, erhalten alle Spieler in einem Radius von 150 Metern, falls sie nicht den Wert null besitzen eine tellraw-Nachricht. In dieser kann man die Gräße des Labyrinths beginnend bei vier einstellen.
-execute if score #VarLaUIr.1Groesse PZLaUIr.1Gross matches 0.. as @a[distance=..150] unless entity @s[scores={PZLaUIr.1Gross=0}] run tellraw @s ["Labyrinth- und Irrgartengenerator.1: ",{"text":"\ngröße (","bold":true},{"text":"=größe * 2","color":"gray","underlined":true,"bold":true,"hoverEvent":{"action":"show_text","value":{"text":"Tippe für die größe * 2"} },"clickEvent":{"action":"run_command","value":"/trigger PZLaUIr.1Gross set 1"},"bold":true},{"text":",","bold":true},{"text":"=größe / 2","color":"gray","underlined":true,"bold":true,"hoverEvent":{"action":"show_text","value":{"text":"Tippe für die größe / 2"} },"clickEvent":{"action":"run_command","value":"/trigger PZLaUIr.1Gross set -1"},"bold":true},{"text":") == ","bold":true},{"score":{"name":"#VarLaUIr.1Groesse","objective":"PZLaUIr.1Gross"},"color":"dark_purple","bold":true}]
+# Wenn der Spieler den Rüstungsständer gerade in diesem Moment ausgewählt hat, wird sein Wert gesetzt, damit er die Auslöser-Funktion im gleichen Moment auslöst.
+scoreboard players set @a[tag=EtiLaUIr.1Ausgewaehlt,tag=!EtiLaUIr.1Auswahl] PZLaUIr.1Gross -99
 
-# Wenn der Spieler den Auslöser aktiviert hat, oder noch nie, dann erhält er erneut die Erlaubnis des Auslösers und sein Wert wird auf null gesetzt.
-execute as @a[distance=..150] unless entity @s[scores={PZLaUIr.1Gross=0}] run scoreboard players enable @s PZLaUIr.1Gross
-execute as @a[distance=..150] unless entity @s[scores={PZLaUIr.1Gross=0}] run scoreboard players set @s PZLaUIr.1Gross 0
+# Wenn der Spieler den Rüstungsständer ausgewählt hat und irgend einen Wert außer null besitzt wird die Auslöser-Funktion geladen.
+execute as @a[tag=EtiLaUIr.1Ausgewaehlt] unless entity @s[scores={PZLaUIr.1Gross=0}] run function labyrinth-_und_irrgartengenerator:v1ausloeser
 
-# Wenn der Rüstungsständer platziert wurde, wird die Erstellen-Funktion aufgerufen um weitere Einstellungen vorzunehmen und um die Wand-Rüstungsständer zu erzeugen.
+# Das Auswahl-Etikett wird vergeben oder entfernt, je nach dem ob der Spieler den Rüstungsständer gerade aus- oder abgewählt hat.
+tag @a[tag=EtiLaUIr.1Ausgewaehlt,tag=!EtiLaUIr.1Auswahl] add EtiLaUIr.1Auswahl
+tag @a[tag=!EtiLaUIr.1Ausgewaehlt,tag=EtiLaUIr.1Auswahl] remove EtiLaUIr.1Auswahl
+
+# Das Etikett wird wieder entfernt.
+tag @a[tag=EtiLaUIr.1Ausgewaehlt] remove EtiLaUIr.1Ausgewaehlt
+
+# Wenn der Rüstungsständer platziert wurde, wird die Erstellen-Funktion aufgerufen um weitere Einstellungen vorzunehmen.
 execute as @e[type=minecraft:armor_stand,tag=EtiLaUIr.1Erstellen] at @s run function labyrinth-_und_irrgartengenerator:v1erstellen
 
-# Die Querwand-Funktion wird vom Wand-Rüstungsständer aufgerufen, wenn links nach hinten von seiner Blickrichtung aus der Generieren-Rüstungsständer vorbeigezogen ist und hinter ihm Quarzblöcke an entsprechender Stelle sich befinden, sodass man ausgehen kann, dass dort das Labyrinth sein muss.
-execute as @e[type=minecraft:armor_stand,tag=EtiLaUIr.1Wand] at @s positioned ^5 ^ ^ if entity @e[distance=..3,type=minecraft:armor_stand,tag=EtiLaUIr.1Generieren] positioned ^-5 ^ ^ if block ~ ~ ~ minecraft:quartz_block if block ~ ~1 ~ minecraft:air if block ^ ^ ^-2 minecraft:quartz_block if block ^ ^1 ^-2 minecraft:air if block ^1 ^ ^-1 minecraft:quartz_block if block ^1 ^1 ^-1 minecraft:quartz_block if block ^-1 ^ ^-1 minecraft:quartz_block if block ^-1 ^1 ^-1 minecraft:quartz_block run function labyrinth-_und_irrgartengenerator:v1querwand
-
-# Der platzierte Rüstungsständer ruft von sich aus die Generieren-Funktion auf um die Wände des Labyrinths zu generieren.
+# Der platzierte Rüstungsständer ruft von sich aus die Generieren-Funktion auf, um die Wände des Labyrinths zu generieren.
 execute as @e[type=minecraft:armor_stand,tag=EtiLaUIr.1Generieren] at @s run function labyrinth-_und_irrgartengenerator:v1generieren
-
-# Wenn der Größen-Wert des Generieren-Rüstungsständers auf null gelandet ist, wird den Spielern in einem Umkreis von 100 Metern die Nachricht ausgegeben und alle Rüstungsständer die für das Generieren verantowrtlich sind, werden entfernt.
-execute at @e[type=minecraft:armor_stand,tag=EtiLaUIr.1Generieren,scores={PZLaUIr.1Gross=..0}] run tellraw @a[distance=..100] ["Labyrinth- und Irrgartengenerator.1:\n",{"text":"Labyrinth wurde generiert","color":"gray","bold":true}]
-execute at @e[type=minecraft:armor_stand,tag=EtiLaUIr.1Generieren,scores={PZLaUIr.1Gross=..0}] run kill @e[distance=..100,type=minecraft:armor_stand,tag=EtiLaUIr.1Erzeuger,sort=nearest,limit=4]

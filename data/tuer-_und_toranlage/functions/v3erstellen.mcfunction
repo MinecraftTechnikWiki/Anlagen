@@ -5,13 +5,13 @@ data merge entity @s[y_rotation=-45..45,tag=EtiTuTor.3Erstellen] {Rotation:[180.
 data merge entity @s[y_rotation=45..135,tag=EtiTuTor.3Erstellen] {Rotation:[270.0f,0.0f],Tags:["EtiTuTor.3Alle","EtiTuTor.3Torrahmen","EtiTuTor.3Osten"]}
 
 # Ein Konstruktionsblock wird gesetzt.
-setblock ~ ~ ~ minecraft:structure_block{mode:"LOAD"} replace
+setblock ~ ~ ~ minecraft:structure_block{mode:"LOAD",posY:0,name:"tuer-_und_toranlage:v3torrahmen"} replace
 
 # Je nach Himmelsrichtung bekommt der Konstruktionsblock entsprechende Daten übermittelt um den Torrahmen entsprechend zu laden.
-execute if entity @s[tag=EtiTuTor.3Sueden] run data merge block ~ ~ ~ {rotation:"COUNTERCLOCKWISE_90",posX:-5,posY:0,posZ:3,name:"tuer-_und_toranlage:v3torrahmen"}
-execute if entity @s[tag=EtiTuTor.3Westen] run data merge block ~ ~ ~ {rotation:"NONE",posX:-3,posY:0,posZ:-5,name:"tuer-_und_toranlage:v3torrahmen"}
-execute if entity @s[tag=EtiTuTor.3Norden] run data merge block ~ ~ ~ {rotation:"CLOCKWISE_90",posX:5,posY:0,posZ:-3,name:"tuer-_und_toranlage:v3torrahmen"}
-execute if entity @s[tag=EtiTuTor.3Osten] run data merge block ~ ~ ~ {rotation:"CLOCKWISE_180",posX:3,posY:0,posZ:5,name:"tuer-_und_toranlage:v3torrahmen"}
+execute if entity @s[tag=EtiTuTor.3Sueden] run data merge block ~ ~ ~ {rotation:"COUNTERCLOCKWISE_90",posX:-5,posZ:3}
+execute if entity @s[tag=EtiTuTor.3Westen] run data merge block ~ ~ ~ {rotation:"NONE",posX:-3,posZ:-5}
+execute if entity @s[tag=EtiTuTor.3Norden] run data merge block ~ ~ ~ {rotation:"CLOCKWISE_90",posX:5,posZ:-3}
+execute if entity @s[tag=EtiTuTor.3Osten] run data merge block ~ ~ ~ {rotation:"CLOCKWISE_180",posX:3,posZ:5}
 
 # Ein Redstone-Block wird gesetzt um den Konstruktionsblock zu aktivieren.
 setblock ~1 ~ ~ minecraft:redstone_block replace

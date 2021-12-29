@@ -12,7 +12,7 @@ clear @a minecraft:chest{EigZonMa.3Alle:true}
 clear @a minecraft:furnace{EigZonMa.3Alle:true}
 
 # Das Schild an der Position der Partikelwolke wird entfernt.
-execute at @e[tag=EtiZonMa.3Schild] run setblock ~ ~ ~ minecraft:air replace
+execute at @e[type=minecraft:marker,tag=EtiZonMa.3Schild] run setblock ~ ~ ~ minecraft:air replace
 
 # Alle Gegenstände die evnetuell vom Spieler auf den Boden geworfen wurden werden mit einem Etikett ausgestattet und alle Objekte mit diesem werden gelöscht.
 tag @e[type=minecraft:item,nbt={Item:{tag:{EigZonMa.3Alle:true} } }] add EtiZonMa.3Alle

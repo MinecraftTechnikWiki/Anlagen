@@ -9,5 +9,5 @@ clear @a minecraft:armor_stand{EigTuTor.4Alle:true}
 execute at @e[type=minecraft:armor_stand,tag=EtiTuTor.4Torrahmen] run fill ^-3 ^ ^-1 ^3 ^5 ^1 minecraft:air replace
 
 # Alle Gegenstände und Rüstungsständer werden entfernt.
-tag @e[type=minecraft:item,nbt={Item:{tag:{tuer-_und_toranlage:"v1gegenstand"} } }] add EtiTuTor.4Alle
+tag @e[type=minecraft:item,nbt={Item:{tag:{EigTuTor.4Alle:true} } }] add EtiTuTor.4Alle
 kill @e[tag=EtiTuTor.4Alle]

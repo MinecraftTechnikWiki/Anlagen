@@ -10,7 +10,7 @@ execute at @a[scores={PZEinfA.1Klick=1..}] positioned ^ ^ ^2 if entity @e[distan
 execute as @a[scores={PZEinfA.1Klick=1..}] at @s positioned ^ ^ ^2 if entity @e[distance=..2,type=minecraft:villager,tag=EtiEinfA.1Klicken] run playsound minecraft:block.bell.use block @s ~ ~ ~ 5 1
 execute at @a[scores={PZEinfA.1Klick=1..}] positioned ^ ^ ^2 if entity @e[distance=..2,type=minecraft:villager,tag=EtiEinfA.1Klicken] run tag @e[type=minecraft:armor_stand,tag=EtiEinfA.1Angeklickt] remove EtiEinfA.1Angeklickt
 execute at @a[scores={PZEinfA.1Klick=1..}] positioned ^ ^ ^2 run tag @e[distance=..2,type=minecraft:armor_stand,tag=EtiEinfA.1Auswahl,sort=nearest,limit=1] add EtiEinfA.1Angeklickt
-execute as @a[scores={PZEinfA.1Klick=1..}] at @s positioned ^ ^ ^2 if entity @e[distance=..2,type=minecraft:armor_stand,tag=EtiEinfA.1Angeklickt,sort=nearest,limit=1] run tellraw @s ["Einfachauswahl.1: ",{"text":"Der Schalter wurde aktiviert (Rechtsklick)","bold":true} ]
+execute as @a[scores={PZEinfA.1Klick=1..}] at @s positioned ^ ^ ^2 if entity @e[distance=..2,type=minecraft:armor_stand,tag=EtiEinfA.1Angeklickt,sort=nearest,limit=1] run tellraw @s ["Einfachauswahl.1:\n",{"text":"schalter == ","bold":true},{"text":"wahr","color":"green","bold":true}]
 
 # Der angeklickte Rüstungsständer besitzt ein Etikett an dem er erkannt wird und er erzeugt weiße Partikeln und den Leuchten-Effekt.
 execute at @e[type=minecraft:armor_stand,tag=EtiEinfA.1Angeklickt] run particle minecraft:block minecraft:white_concrete ~ ~1.1 ~ 0 0 0 0.1 1 normal @a[distance=..25]

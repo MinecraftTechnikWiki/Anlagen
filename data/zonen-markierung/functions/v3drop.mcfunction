@@ -10,10 +10,10 @@ tag @s add EtiZonMa.3Symbol
 tag @s add EtiZonMa.3Name
 
 # Von der Position der Partikelwolke bei der ein Schild steht, werden die Daten des Drops und des Rüstungsständers zusammengefügt und als Text gespeichert.
-execute at @e[tag=EtiZonMa.3Schild,sort=nearest,limit=1] run data merge block ~ ~ ~ {Text1:'[{"selector":"@e[tag=EtiZonMa.3Drop,sort=nearest,limit=1]","color":"gold","bold":true},{"entity":"@e[tag=EtiZonMa.3Name,sort=nearest,limit=1]","nbt":"CustomName","interpret":true}]'}
+execute at @e[type=minecraft:marker,tag=EtiZonMa.3Schild,sort=nearest,limit=1] run data merge block ~ ~ ~ {Text1:'[{"selector":"@e[tag=EtiZonMa.3Drop,sort=nearest,limit=1]","color":"gold","bold":true},{"entity":"@e[tag=EtiZonMa.3Name,sort=nearest,limit=1]","nbt":"CustomName","interpret":true}]'}
 
 # Der zusammengesetzte Namen im Schild, wird in den Namen des Rüstungsständers gespeichert.
-execute at @e[tag=EtiZonMa.3Schild,sort=nearest,limit=1] run data modify entity @s CustomName set from block ~ ~ ~ Text1
+execute at @e[type=minecraft:marker,tag=EtiZonMa.3Schild,sort=nearest,limit=1] run data modify entity @s CustomName set from block ~ ~ ~ Text1
 
 # Der Drop wird gelöscht.
 kill @e[tag=EtiZonMa.3Drop,sort=nearest,limit=1]

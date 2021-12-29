@@ -12,5 +12,5 @@ give @a[distance=..15] minecraft:chest{EigZonMa.3Alle:true,display:{Lore:['"Drop
 give @a[distance=..15] minecraft:furnace{EigZonMa.3Alle:true,display:{Lore:['"Droppe den Block"','"um die Zone festzulegen"'] } } 16
 
 # Es wird eine Partikelwolke erzeugt, an deren Position ein Schild aufgestellt wird. Das wird benötigt um den Zonen-Namen direkt übergeben zu können.
-summon minecraft:area_effect_cloud ~ ~1 ~ {Duration:-1,Age:-2147483648,WaitTime:-2147483648,Particle:"minecraft:block minecraft:air",Tags:["EtiZonMa.3Alle","EtiZonMa.3Schild"],CustomName:'{"text":"Unbekannt","color":"red","bold":true}'}
-execute at @e[tag=EtiZonMa.3Schild] run setblock ~ ~ ~ minecraft:oak_sign[rotation=12] replace
+summon minecraft:marker ~ ~1 ~ {Tags:["EtiZonMa.3Alle","EtiZonMa.3Schild"]}
+execute at @e[type=minecraft:marker,tag=EtiZonMa.3Schild] run setblock ~ ~ ~ minecraft:oak_sign[rotation=12] replace

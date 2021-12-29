@@ -2,8 +2,8 @@
 scoreboard objectives remove PZMehrfA.1Klick
 
 # Alle Rüstungsständer mit der speziellen Eigenschaft werden aus den Inventaren entfernt.
-clear @a[distance=..50] minecraft:armor_stand{mehrfachauswahl:"v1gegenstand"}
+clear @a[distance=..50] minecraft:armor_stand{EigMehrfA.1Alle:true}
 
 # Alle Rüstungsständer als Objekt in der Welt oder als Drop, werden gelöscht.
-tag @e[type=minecraft:item,nbt={Item:{tag:{mehrfachauswahl:"v1gegenstand"} } }] add EtiMehrfA.1Alle
+tag @e[type=minecraft:item,nbt={Item:{tag:{EigMehrfA.1Alle:true} } }] add EtiMehrfA.1Alle
 kill @e[tag=EtiMehrfA.1Alle]
