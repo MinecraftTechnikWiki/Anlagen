@@ -7,7 +7,7 @@ scoreboard players set @a[tag=EtiBeScSt.1Ausgewaehlt,tag=!EtiBeScSt.1Auswahl] PZ
 # Hat der Spieler den Stock ausgewählt und nicht den Wert null, so wird durch ihn die Auslöser-Funktion gestartet.
 execute as @a[tag=EtiBeScSt.1Ausgewaehlt] unless entity @s[scores={PZBeScSt.1Ausl=0}] run function benutzerschnittstelle:v1ausloeser
 
-# Wenn der Spieler den Stock gerade ausgewählt hat oder ihne gerade nicht mehr auswählt bekommt er das Etikett oder es wird entfernt.
+# Wenn der Spieler den Stock gerade ausgewählt hat oder ihn gerade nicht mehr auswählt bekommt er das Etikett oder es wird entfernt.
 tag @a[tag=EtiBeScSt.1Ausgewaehlt,tag=!EtiBeScSt.1Auswahl] add EtiBeScSt.1Auswahl
 tag @a[tag=!EtiBeScSt.1Ausgewaehlt,tag=EtiBeScSt.1Auswahl] remove EtiBeScSt.1Auswahl
 

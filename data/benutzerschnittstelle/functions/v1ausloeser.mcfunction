@@ -2,7 +2,7 @@
 execute if entity @s[scores={PZBeScSt.1Ausl=1}] run scoreboard players add VarBeScSt.1Variable PZBeScSt.1Ausl 1
 execute if entity @s[scores={PZBeScSt.1Ausl=-1}] run scoreboard players remove VarBeScSt.1Variable PZBeScSt.1Ausl 1
 
-# Wenn der Spieler auf die Bool-Option geklickt hat, wird der Wahrheitswert entsprechend gesetzt. Der wahrheitswert wird im Namen des Rüstungsständer gespeichert.
+# Wenn der Spieler auf die Bool-Option geklickt hat, wird der Wahrheitswert entsprechend gesetzt. Der Wahrheitswert wird im Namen des Rüstungsständer gespeichert.
 execute if entity @s[scores={PZBeScSt.1Ausl=2}] run data merge entity @e[type=minecraft:marker,tag=EtiBeScSt.1Daten,sort=nearest,limit=1] {data:{EigBeScSt.1Bool:'{"text":"wahr","color":"green","bold":true}'} }
 execute if entity @s[scores={PZBeScSt.1Ausl=-2}] run data merge entity @e[type=minecraft:marker,tag=EtiBeScSt.1Daten,sort=nearest,limit=1] {data:{EigBeScSt.1Bool:'{"text":"falsch","color":"red","bold":true}'} }
 
