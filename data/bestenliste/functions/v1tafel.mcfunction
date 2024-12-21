@@ -1,13 +1,13 @@
-# Wenn der Tafel-Rüstungsständer platziert wurde, wird die Tafel-Erstellen-Funktion geladen und anschließend wird das Etikett entfernt.
-execute store result score @s[tag=EtiBestLi.1TafelErstellen] PZBestLi.1Wert run scoreboard players operation VarBestLi.1Rangliste PZBestLi.1Wert = VarBestLi.1Max PZBestLi.1Wert
-execute if entity @s[tag=EtiBestLi.1TafelErstellen] run function bestenliste:v1tafel_erstellen
-tag @s[tag=EtiBestLi.1TafelErstellen] remove EtiBestLi.1TafelErstellen
+# Wenn der Tafel-Rüstungsständer neu platziert wurde, wird die Erstellen-Funktion geladen und anschließend wird das Etikett entfernt, damit die Erstellen-Funktion nicht erneut aufgerufen wird.
+execute store result score @s[tag=EtiBestLi.1Erstellen] PZBestLi.1Wert run scoreboard players operation VarBestLi.1Rang PZBestLi.1Wert = VarBestLi.1Max PZBestLi.1Wert
+execute if entity @s[tag=EtiBestLi.1Erstellen] positioned ~ ~2 ~ run function bestenliste:v1erstellen
+execute if entity @s[tag=EtiBestLi.1Erstellen] run return run tag @s remove EtiBestLi.1Erstellen
 
-# Bevor die Rangfolgen-Funktion geladen wird, werden die Variablen vorher festgelegt und die Tafel-Rang-Rüstungsständer werden geleert.
-scoreboard players set VarBestLi.1Rangfolge PZBestLi.1Wert 0
+# Bevor die Rang-Funktion geladen wird, werden die Variablen vorher festgelegt und die Texte der Textdarsteller werden geleert.
+scoreboard players set VarBestLi.1Rang PZBestLi.1Wert 0
 execute store result score VarBestLi.1Mitspieler PZBestLi.1Wert if entity @e[tag=EtiBestLi.1Mitspieler]
-execute positioned ~-0.5 ~ ~-0.5 as @e[dx=0,dy=-10,dz=0,type=minecraft:armor_stand,tag=EtiBestLi.1TafelRang] run data merge entity @s {CustomNameVisible:false,CustomName:'""'}
-execute if score VarBestLi.1Mitspieler PZBestLi.1Wert matches 1.. run function bestenliste:v1rangfolge
+execute positioned ~-0.5 ~ ~-0.5 as @e[dx=0,dy=-10,dz=0,type=minecraft:text_display,tag=EtiBestLi.1Rang] run data merge entity @s {text:'""'}
+execute if score VarBestLi.1Mitspieler PZBestLi.1Wert matches 1.. positioned ~ ~0.8 ~ run function bestenliste:v1rang
 
-# Zuletzt werden alle Etiketten die zuvor von der Rangfolgen-Funktion vergeben wurden, wieder entfernt.
+# Zuletzt werden alle Etiketten die zuvor von der Rang-Funktion vergeben wurden, wieder entfernt.
 tag @e[tag=EtiBestLi.1Erledigt] remove EtiBestLi.1Erledigt

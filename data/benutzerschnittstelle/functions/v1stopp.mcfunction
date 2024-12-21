@@ -5,8 +5,8 @@ scoreboard objectives remove PZBeScSt.1Ausl
 tag @a[tag=EtiBeScSt.1Auswahl] remove EtiBeScSt.1Auswahl
 
 # Der Stock wird entfernt.
-clear @a minecraft:stick{EigBeScSt.1Alle:true}
+clear @a minecraft:stick[minecraft:custom_data~{EigBeScSt.1Alle:true}]
 
 # Falls der Stock auf den Boden geworfen wurde, wird er entfernt. Die beiden Rüstungsständer werden ebenfalls entfernt.
-tag @e[type=minecraft:item,nbt={Item:{tag:{EigBeScSt.1Alle:true} } }] add EtiBeScSt.1Alle
+execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{EigBeScSt.1Alle:true}] run kill @s
 kill @e[tag=EtiBeScSt.1Alle]

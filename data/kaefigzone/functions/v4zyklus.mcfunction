@@ -1,5 +1,5 @@
 # Wenn der Spieler den Rüstungsständer ausgewählt hat, erhält er ein Etikett.
-tag @a[nbt={SelectedItem:{tag:{EigKaefZ.4Alle:true} } }] add EtiKaefZ.4Zone
+execute as @a if items entity @s weapon.* *[minecraft:custom_data~{EigKaefZ.4Alle:true}] run tag @s add EtiKaefZ.4Zone
 
 # Wenn der Spieler gerade den Rüstungsständer ausgewählt hat, wird sein Auslöser-Wert gesetzt, damit er die Funktion lädt.
 scoreboard players set @a[tag=EtiKaefZ.4Zone,tag=!EtiKaefZ.4Auswahl] PZKaefZ.4Ausl -99
@@ -17,7 +17,7 @@ tag @a[tag=EtiKaefZ.4Zone] remove EtiKaefZ.4Zone
 # Jeder Zonen-Rüstungsständer lädt die Positions-Zonen-Funktion.
 execute as @e[type=minecraft:armor_stand,tag=EtiKaefZ.4Zone] at @s run function kaefigzone:v4position_zone
 
-# Gefangene erhalten über der Schnelleiste die Zeit eingeblendet wie lange sie noch sitzen müssen.
+# Gefangene erhalten über der Schnellleiste die Zeit eingeblendet wie lange sie noch sitzen müssen.
 execute as @a[tag=EtiKaefZ.4Gefangen,scores={PZKaefZ.4Zeit=0..}] run title @s actionbar ["",{"text":"Frei in ","color":"red","bold":true},{"score":{"name":"@s","objective":"PZKaefZ.4Zeit"},"color":"dark_purple","bold":true},{"text":" Ticks","color":"red","bold":true}]
 
 # Versucht ein Gefangener zu flüchten, so wird dieser in Richtung des Zonen-Zentrums teleportiert.

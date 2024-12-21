@@ -1,5 +1,5 @@
 # Wenn der Spieler den Rüstungsständer ausgewählt hat, erhält er ein Etikett.
-tag @a[nbt={SelectedItem:{tag:{EigSperrZ.4Alle:true} } }] add EtiSperrZ.4Zone
+execute as @a if items entity @s weapon.* *[minecraft:custom_data~{EigSperrZ.4Alle:true}] run tag @s add EtiSperrZ.4Zone
 
 # Wenn der Spieler gerade den Rüstungsständer ausgewählt hat, wird sein Auslöser-Wert gesetzt, damit er die Funktion lädt.
 scoreboard players set @a[tag=EtiSperrZ.4Zone,tag=!EtiSperrZ.4Auswahl] PZSperrZ.4Ausl -99

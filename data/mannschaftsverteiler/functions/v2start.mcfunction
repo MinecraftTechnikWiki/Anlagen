@@ -23,8 +23,8 @@ team modify TMManSV.2Team3 friendlyFire false
 team modify TMManSV.2Team4 friendlyFire false
 
 # Alle Spieler im Umkreis von 15 Blöcken erhalten einen Stock, mit dem man den Mannschaftsverteiler einstellen kann.
-give @a[distance=..15] minecraft:stick{EigManSV.2Alle:true,EigManSV.2Stock:true,Enchantments:[{id:-1}],display:{Name:'{"text":"Mannschaftsoptionen","color":"dark_purple","bold":true}',Lore:['"Wähle den Stock aus"','"um die Mannschafts-"','"Optionen anzeigen zu lassen."'] } }
+give @a[distance=..15] minecraft:stick[minecraft:lore=['"Wähle den Stock aus"','"um die Mannschafts-"','"Optionen anzeigen zu lassen."'],minecraft:custom_name='{"text":"Mannschaftsoptionen","color":"dark_purple","bold":true}',minecraft:custom_data={EigManSV.2Alle:true,EigManSV.2Stock:true},minecraft:enchantment_glint_override=true]
 
 # Es wird ein Markierer erzeugt, der die Position der Plattform vorgibt.
-summon minecraft:marker ~-10 ~ ~ {Small:true,Invisible:true,NoGravity:true,Tags:["EtiManSV.2Alle","EtiManSV.2Plattform"]}
-execute at @e[type=minecraft:marker,tag=EtiManSV.2Plattform] run fill ~-5 ~ ~-5 ~5 ~ ~5 minecraft:gray_concrete replace
+summon minecraft:marker ~-10 ~ ~ {Tags:["EtiManSV.2Alle","EtiManSV.2Wartesaal"]}
+execute at @e[type=minecraft:marker,tag=EtiManSV.2Wartesaal] run fill ~-5 ~ ~-5 ~5 ~ ~5 minecraft:gray_concrete replace

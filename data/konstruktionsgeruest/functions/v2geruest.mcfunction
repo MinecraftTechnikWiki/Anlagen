@@ -1,5 +1,9 @@
 # Die Tick-Variable wird wieder auf null zurückgesetzt.
-scoreboard players set VarKonG.2Tick PZKonG.2Wert 0
+scoreboard players set #VarKonG.2Tick PZKonG.2Wert 0
+
+# Objekte die per Konstruktionsblock kopiert werden, werden bei jedem Aufruf erneut gelöscht, damit sie nicht sich rasant vervielfältigen.
+execute if entity @s[tag=!EtiKonG.2Spiegel] as @e[type=!minecraft:player,tag=!EtiKonG.2Geruest,dx=15,dy=15,dz=15] unless entity @s[dx=7,dy=15,dz=7] run kill @s
+execute if entity @s[tag=EtiKonG.2Spiegel] run kill @e[type=!minecraft:player,tag=!EtiKonG.2Geruest,dx=7,dy=15,dz=15]
 
 # Die Quarzplattform wird gesetzt und je nach dem ob das Gerüst die Spiegelung unterstützen soll, wird der blaue Bereich entsprechend groß erzeugt.
 fill ~ ~ ~ ~15 ~ ~15 minecraft:quartz_block replace

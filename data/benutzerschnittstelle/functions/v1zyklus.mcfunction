@@ -1,5 +1,5 @@
 # Wenn der Stock ausgewählt ist, erhält der jenige Spieler ein Etikett.
-tag @a[nbt={SelectedItem:{tag:{EigBeScSt.1Stock:true} } }] add EtiBeScSt.1Ausgewaehlt
+execute as @a if items entity @s weapon.* *[minecraft:custom_data~{EigBeScSt.1Stock:true}] run tag @s add EtiBeScSt.1Ausgewaehlt
 
 # Wenn der Spieler gerade zum Slot mit dem Stock gewechselt hat, wird ihm ein Wert gegeben, sodass im Anschluss die Funktion geladen wird.
 scoreboard players set @a[tag=EtiBeScSt.1Ausgewaehlt,tag=!EtiBeScSt.1Auswahl] PZBeScSt.1Ausl -99

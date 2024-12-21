@@ -1,5 +1,5 @@
 
-tag @a[nbt={SelectedItem:{tag:{EigWetWS.1Sensor:true} } }] add EtiWetWS.1Ausgewaehlt
+execute as @a if items entity @s weapon.* *[minecraft:custom_data~{EigWetWS.1Sensor:true}] run tag @s add EtiWetWS.1Ausgewaehlt
 
 tag @a[tag=EtiWetWS.1Ausgewaehlt,tag=!EtiWetWS.1Auswahl,predicate=wetterwandler_und_-sensor:v1niederschlag] add EtiWetWS.1Niederschlag
 

@@ -1,9 +1,9 @@
-# Das Punktestand-Ziel wird gelöscht.
+# Das Punkte-Ziel wird gelöscht.
 scoreboard objectives remove PZEinfA.1Klick
 
 # Die Rüstungsständer mit der bestimmten Eigenschaft werden entfernt
-clear @a[distance=..50] minecraft:armor_stand{EigEinfA.1Alle:true}
+clear @a[distance=..50] minecraft:armor_stand[minecraft:custom_data~{EigEinfA.1Alle:true}]
 
 # Alle platzierten und auf dem Boden liegende Rüstungsständer werden gelöscht.
-tag @e[type=minecraft:item,nbt={Item:{tag:{EigEinfA.1Alle:true} } }] add EtiEinfA.1Alle
+execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{EigEinfA.1Alle:true}] run kill @s
 kill @e[tag=EtiEinfA.1Alle]

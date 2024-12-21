@@ -1,5 +1,5 @@
 # Die Tick-Variable wird wieder auf null zurückgesetzt.
-scoreboard players set VarKonG.3Tick PZKonG.3Wert 0
+scoreboard players set #VarKonG.3Tick PZKonG.3Wert 0
 
 # Wenn das Gerüst noch nicht die Werte besitzt, werden diese übertragen.
 scoreboard players operation @s[tag=!EtiKonG.3Wert] PZKonG.3Wert = @p[distance=..5,scores={PZKonG.3Wert=16..}] PZKonG.3Wert

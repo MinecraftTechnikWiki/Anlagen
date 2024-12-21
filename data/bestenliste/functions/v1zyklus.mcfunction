@@ -2,7 +2,7 @@
 execute as @e[type=minecraft:armor_stand,tag=EtiBestLi.1Mitspieler,tag=EtiBestLi.1Name] run function bestenliste:v1name
 
 # Wenn der Stock ausgewählt ist, erhält der jenige Spieler ein Etikett.
-tag @a[nbt={SelectedItem:{tag:{EigBestLi.1Tafel:true} } }] add EtiBestLi.1Ausgewaehlt
+execute as @a if items entity @s weapon.* *[minecraft:custom_data~{EigBestLi.1Tafel:true}] run tag @s add EtiBestLi.1Ausgewaehlt
 
 # Wenn der Spieler gerade zum Slot mit dem Rüstungsständer gewechselt hat, wird ihm ein Wert gegeben, sodass im Anschluss die Auslöser-Funktion geladen wird.
 scoreboard players set @a[tag=EtiBestLi.1Ausgewaehlt,tag=!EtiBestLi.1Auswahl] PZBestLi.1Ausl -99
@@ -17,7 +17,9 @@ tag @a[tag=!EtiBestLi.1Ausgewaehlt,tag=EtiBestLi.1Auswahl] remove EtiBestLi.1Aus
 # Das Etikett für die Auswahl des Stockes wird wieder entfernt.
 tag @a[tag=EtiBestLi.1Ausgewaehlt] remove EtiBestLi.1Ausgewaehlt
 
-# Damit die Tafel-Funktion alle 20 Ticks einmal ausgeführt wird, wird eine Variable hochgezählt.
-scoreboard players add VarBestLi.1Tick PZBestLi.1Ausl 1
-execute if score VarBestLi.1Tick PZBestLi.1Ausl matches 20.. as @e[type=minecraft:armor_stand,tag=EtiBestLi.1Tafel] at @s run function bestenliste:v1tafel
-execute if score VarBestLi.1Tick PZBestLi.1Ausl matches 20.. run scoreboard players set VarBestLi.1Tick PZBestLi.1Ausl 0
+# Damit die Tafel-Funktion vom Tafel-Rüstungsständer alle 20 Ticks einmal ausgeführt wird, wird eine Variable hochgezählt.
+scoreboard players add #VarBestLi.1Tick PZBestLi.1Ausl 1
+execute if score #VarBestLi.1Tick PZBestLi.1Ausl matches 1..19 run return 0
+scoreboard players set #VarBestLi.1Tick PZBestLi.1Ausl 0
+
+execute as @e[type=minecraft:armor_stand,tag=EtiBestLi.1Tafel] at @s run function bestenliste:v1tafel

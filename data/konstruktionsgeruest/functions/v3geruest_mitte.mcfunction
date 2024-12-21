@@ -21,16 +21,17 @@ execute if entity @s[tag=EtiKonG.3Spiegel] run setblock ~ ~ ~-1 minecraft:struct
 # Der Speicherbereich ist immer halb so groß wie die Gesamtfläche des Gerüstes, so wird in dem Speicherblock die Größe in X, Y und Z entsprechend gesetzt.
 execute store result block ~-1 ~ ~-1 sizeX int 1 store result block ~-1 ~ ~-1 sizeY int 1 store result block ~-1 ~ ~-1 sizeZ int 1 run scoreboard players get VarKonG.3Haelfte PZKonG.3Wert
 
-# Falls es eine Spiege-Variante ist, wird die Z-Größe verdoppelt, da das halbe Brett dann gespeichert wird.
+# Falls es eine Spiegel-Variante ist, wird die Z-Größe verdoppelt, da das halbe Brett dann gespeichert wird.
 execute if entity @s[tag=EtiKonG.3Spiegel] store result block ~-1 ~ ~-1 sizeZ int 2 run scoreboard players get VarKonG.3Haelfte PZKonG.3Wert
 
 # Die X- und Z-Positionen werden abhängig der Größe des Bretts entsprechend mit Werten versehen.
 execute store result block ~-1 ~ ~-1 posX int -1 store result block ~-1 ~ ~-1 posZ int -1 store result block ~ ~ ~-1 posX int 1 store result block ~ ~ ~-1 posZ int -1 run scoreboard players remove VarKonG.3Haelfte PZKonG.3Wert 1
 execute if entity @s[tag=!EtiKonG.3Spiegel] store result block ~ ~ ~ posX int 1 store result block ~ ~ ~ posZ int 1 store result block ~-1 ~ ~ posX int -1 store result block ~-1 ~ ~ posZ int 1 run scoreboard players get VarKonG.3Haelfte PZKonG.3Wert
+scoreboard players add VarKonG.3Haelfte PZKonG.3Wert 1
 
 # Falls die Option vertauschen ausgewählt ist, besitzt das Gerüst den Wert zwei und so werden weitere Daten in den Ladeblock gespeichert.
 execute if entity @s[tag=EtiKonG.3Spiegel,scores={PZKonG.3Ausl=2}] run data merge block ~ ~ ~-1 {mirror:"NONE"}
-execute if entity @s[tag=EtiKonG.3Spiegel,scores={PZKonG.3Ausl=2}] store result block ~ ~ ~-1 posZ int 1 run scoreboard players add VarKonG.3Haelfte PZKonG.3Wert 1
+execute if entity @s[tag=EtiKonG.3Spiegel,scores={PZKonG.3Ausl=2}] store result block ~ ~ ~-1 posZ int 1 run scoreboard players get VarKonG.3Haelfte PZKonG.3Wert
 
 # Die ganz zu Anfang gesetzten Keramikblöcke können jetzt mit einer Ersetzung zu Redstone-Blöcken umgewandelt werden, sodass die Speicher- und Ladeblöcke sofort ihre Aufgabe nachgehen können.
 fill ~-1 ~ ~-2 ~ ~ ~1 minecraft:redstone_block replace minecraft:red_terracotta

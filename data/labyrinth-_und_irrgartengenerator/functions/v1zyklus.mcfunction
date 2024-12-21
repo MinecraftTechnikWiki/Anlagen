@@ -1,5 +1,5 @@
 # Wenn der Spieler den Rüstungsständer ausgewählt hat, erhält er ein Etikett.
-tag @a[nbt={SelectedItem:{tag:{EigLaUIr.1Ausloeser:true} } }] add EtiLaUIr.1Ausgewaehlt
+execute as @a if items entity @s weapon.* *[minecraft:custom_data~{EigLaUIr.1Ausloeser:true}] run tag @s add EtiLaUIr.1Ausgewaehlt
 
 # Wenn der Spieler den Rüstungsständer gerade in diesem Moment ausgewählt hat, wird sein Wert gesetzt, damit er die Auslöser-Funktion im gleichen Moment auslöst.
 scoreboard players set @a[tag=EtiLaUIr.1Ausgewaehlt,tag=!EtiLaUIr.1Auswahl] PZLaUIr.1Gross -99

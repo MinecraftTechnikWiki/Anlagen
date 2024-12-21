@@ -1,5 +1,5 @@
 # Alle Spieler die den Rüstungsständer in der Schnellleiste ausgewählt haben, erhalten ein Etikett.
-tag @a[nbt={SelectedItem:{tag:{EigStaMa.4Alle:true} } }] add EtiStaMa.4Ausgewaehlt
+execute as @a if items entity @s weapon.* *[minecraft:custom_data~{EigStaMa.4Alle:true}] run tag @s add EtiStaMa.4Ausgewaehlt
 
 # Damit die Spieler eine Nachricht im Chat erhalten bekommen sie einen funktionslosen Wert zugewiesen.
 scoreboard players set @a[tag=EtiStaMa.4Ausgewaehlt,tag=!EtiStaMa.4Auswahl] PZStaMa.4Wert -99

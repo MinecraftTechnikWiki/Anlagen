@@ -1,5 +1,5 @@
 # Spieler die den Rüstungsständer in der Schnellleiste ausgewählt haben, erhalten ein Etikett.
-tag @a[nbt={SelectedItem:{tag:{EigStaMa.3Alle:true} } }] add EtiStaMa.3Ausgewaehlt
+execute as @a if items entity @s weapon.* *[minecraft:custom_data~{EigStaMa.3Alle:true}] run tag @s add EtiStaMa.3Ausgewaehlt
 
 # Damit Spieler beim Auswählen des Rüstungsständers die Auslöser-Nachricht erhalten, wird ihnen ein Wert ohne weitere Funktion gegeben. 
 scoreboard players set @a[tag=EtiStaMa.3Ausgewaehlt,tag=!EtiStaMa.3Auswahl] PZStaMa.3Wert -99

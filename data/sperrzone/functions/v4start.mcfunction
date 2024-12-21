@@ -7,4 +7,4 @@ scoreboard players set KonstSperrZ.4MINUSEINS PZSperrZ.4Ausl -1
 scoreboard players set @a[distance=..15] PZSperrZ.4Groes 5
 
 # Spieler im Umkreis von 15 Blöcken erhalten einen Rüstungsständer, zum Platzieren der Zonen.
-give @a[distance=..15] minecraft:armor_stand{EigSperrZ.4Alle:true,display:{Name:'{"text":"Kubus-Zone","color":"gold","bold":true}',Lore:['"Platziere den Rüstungsständer"','"um die Sperrzone zu erzeugen"']},EntityTag:{Small:true,Marker:true,Invisible:true,NoGravity:true,CustomNameVisible:true,CustomName:'{"text":"Kubus-Zone","color":"gold","bold":true}',Tags:["EtiSperrZ.4Alle","EtiSperrZ.4Zone","EtiSperrZ.4Kubus"] } }
+give @a[distance=..15] minecraft:armor_stand[minecraft:entity_data={CustomName:'{"text":"Kubus-Zone","color":"gold","bold":true}',CustomNameVisible:true,Invisible:true,Marker:true,NoGravity:true,Small:true,Tags:["EtiSperrZ.4Alle","EtiSperrZ.4Zone","EtiSperrZ.4Kubus"],id:"minecraft:armor_stand"},minecraft:lore=['"Platziere den Rüstungsständer"','"um die Sperrzone zu erzeugen"'],minecraft:custom_name='{"text":"Kubus-Zone","color":"gold","bold":true}',minecraft:custom_data={EigSperrZ.4Alle:true}]

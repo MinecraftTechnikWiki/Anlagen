@@ -1,5 +1,5 @@
 # Wenn der Erstellen-Rüstungsständer platziert wurde, wird an dessen Stelle ein Rüstungsständer mit Dorfbewohner erzeugt. Der Rüstungsständer besitzt einen Anzeigenamen und der Dorfbewohner besitzt keine KI, ist leise, besitzt keine Gravitation, keine Rezepte und ist unsichtbar. Der Erstellen-Rüstungsständer wird danach gelöscht.
-execute at @e[type=minecraft:armor_stand,tag=EtiMehrfA.1Erstellen] run summon minecraft:armor_stand ~ ~ ~ {NoGravity:true,Small:true,Invisible:true,Marker:true,CustomNameVisible:true,CustomName:'{"text":"Schaltfläche","bold":true}',Tags:["EtiMehrfA.1Alle","EtiMehrfA.1Auswahl"],ArmorItems:[{},{},{},{id:"minecraft:bell",Count:1b} ],Passengers:[{id:"minecraft:villager",NoAI:true,Silent:true,NoGravity:true,Offers:{Recipes:[]},Tags:["EtiMehrfA.1Alle","EtiMehrfA.1Klicken"],ActiveEffects:[{Id:14b,Amplifier:0b,Ambient:false,ShowParticles:false,Duration:2147483647} ] } ] }
+execute at @e[type=minecraft:armor_stand,tag=EtiMehrfA.1Erstellen] run summon minecraft:armor_stand ~ ~ ~ {NoGravity:true,Small:true,Invisible:true,Marker:true,CustomNameVisible:true,CustomName:'{"text":"Schaltfläche","bold":true}',Tags:["EtiMehrfA.1Alle","EtiMehrfA.1Auswahl"],ArmorItems:[{},{},{},{id:"minecraft:bell",count:1} ],Passengers:[{id:"minecraft:villager",NoAI:true,Silent:true,NoGravity:true,Offers:{Recipes:[]},Tags:["EtiMehrfA.1Alle","EtiMehrfA.1Klicken"],active_effects:[{id:"minecraft:invisibility",amplifier:0b,ambient:false,show_particles:false,duration:-1} ] } ] }
 kill @e[type=minecraft:armor_stand,tag=EtiMehrfA.1Erstellen]
 
 # Die Rüstungsständer schaue immer zum Spieler, wenn dieser näher kommt.
@@ -12,7 +12,7 @@ execute if entity @p[scores={PZMehrfA.1Klick=1..}] store result score VarMehrfA.
 execute as @a[scores={PZMehrfA.1Klick=1..}] at @s positioned ^ ^ ^2 if entity @e[distance=..2,type=minecraft:armor_stand,tag=EtiMehrfA.1Angeklickt,sort=nearest,limit=1] run tellraw @s ["Mehrfachauswahl.1:\n",{"text":"schalter == ","bold":true},{"text":"wahr","color":"green","bold":true},"\n",{"text":"anzahl == ","bold":true},{"score":{"name":"VarMehrfA.1Anzahl","objective":"PZMehrfA.1Klick"},"color":"dark_purple","bold":true}]
 
 # Die angeklickten Schaltflächen erzeugen weiße Partikel und besitzen den Leuchten-Effekt.
-execute at @e[type=minecraft:armor_stand,tag=EtiMehrfA.1Angeklickt] run particle minecraft:block minecraft:white_concrete ~ ~1.1 ~ 0 0 0 0.1 1 normal @a[distance=..25]
+execute at @e[type=minecraft:armor_stand,tag=EtiMehrfA.1Angeklickt] run particle minecraft:block{block_state:{Name:"minecraft:white_concrete"} } ~ ~1.1 ~ 0 0 0 0.1 1 normal @a[distance=..25]
 effect give @e[type=minecraft:armor_stand,tag=EtiMehrfA.1Angeklickt] minecraft:glowing 1 1 false
 
 # Spieler die Dorfbewohner angeklickt haben, erhalten wieder den Wert null.

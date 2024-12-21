@@ -1,27 +1,7 @@
-# Von der Position des Markierers aus, werden alle Spieler die sich auf der Plattform befinden gezählt und die Spieler bekommen ein Etikett.
-execute as @e[type=minecraft:marker,tag=EtiManSV.2Plattform] at @s store result score @s PZManSV.2Wert positioned ~-5 ~ ~-5 run tag @a[dx=9,dy=9,dz=9] add EtiManSV.2AufPlattform
-
-# Die Tick-Variable wird jeden Tick um eins erhöht und bei 20 wird sie wieder auf null gesetzt. Befinden sich keine Spieler auf der Plattform, so wird der Zähler auf 15 gesetzt, befinden sich stattdessen welche auf der Platform, wird der Zähler um eins heruntergezählt.
-scoreboard players add VarManSV.2Tick PZManSV.2Wert 1
-execute if score VarManSV.2Tick PZManSV.2Wert matches 20.. if entity @e[type=minecraft:marker,tag=EtiManSV.2Plattform,scores={PZManSV.2Wert=0}] run scoreboard players set VarManSV.2Zaehler PZManSV.2Wert 15
-execute if score VarManSV.2Tick PZManSV.2Wert matches 20.. if entity @e[type=minecraft:marker,tag=EtiManSV.2Plattform,scores={PZManSV.2Wert=1..}] run scoreboard players remove VarManSV.2Zaehler PZManSV.2Wert 1
-execute if score VarManSV.2Tick PZManSV.2Wert matches 20.. run scoreboard players set VarManSV.2Tick PZManSV.2Wert 0
-
-# Alle Spieler auf der Plattform bekommen den Zählerstand in der Nachricht angezeigt.
-title @a[tag=EtiManSV.2AufPlattform] actionbar ["",{"score":{"name":"VarManSV.2Zaehler","objective":"PZManSV.2Wert"},"color":"dark_purple","bold":true}]
-
-# Wenn der bei null angekommen ist, wird vom Markierer aus die Mannschafts-Funktion geladen.
-execute if score VarManSV.2Zaehler PZManSV.2Wert matches ..0 as @e[type=minecraft:marker,tag=EtiManSV.2Plattform,scores={PZManSV.2Wert=1..}] at @s run function mannschaftsverteiler:v2mannschaft
-
-# Alle Spieler die nicht mehr auf der Plattform sind, bekommen ihren Helm entfernt und werden aus der Mannschaft geworfen.
-execute as @a[tag=!EtiManSV.2AufPlattform,scores={PZManSV.2Wert=1..}] store success score @s PZManSV.2Wert run item replace entity @s[nbt={Inventory:[{Slot:103b,tag:{EigManSV.2Alle:true} } ] }] armor.head with minecraft:air
-team leave @a[tag=!EtiManSV.2AufPlattform,scores={PZManSV.2Wert=1..},team=!]
-tag @a[tag=EtiManSV.2AufPlattform] remove EtiManSV.2AufPlattform
-
 # Wenn Spieler den Stock ausgewählt haben, wird ihnen das Etikett gegeben.
-tag @a[nbt={SelectedItem:{tag:{EigManSV.2Stock:true} } }] add EtiManSV.2Ausgewaehlt
+execute as @a if items entity @s weapon.* *[minecraft:custom_data~{EigManSV.2Stock:true}] run tag @s add EtiManSV.2Ausgewaehlt
 
-# Wenn sie den stock gerade erst ausgewählt haben, wird ihnen der Wert auf -99 gesetzt.
+# Wenn Spieler den Stock gerade erst ausgewählt haben, wird ihnen der Wert auf -99 gesetzt.
 scoreboard players set @a[tag=EtiManSV.2Ausgewaehlt,tag=!EtiManSV.2Auswahl] PZManSV.2Ausl -99
 
 # Wenn Spieler den Stock gerade auswählen, wird ihnen noch eine Nachricht geschickt.
@@ -33,3 +13,27 @@ tag @a[tag=!EtiManSV.2Ausgewaehlt,tag=EtiManSV.2Auswahl] remove EtiManSV.2Auswah
 
 # Das Etikett wird wieder entfernt.
 tag @a[tag=EtiManSV.2Ausgewaehlt] remove EtiManSV.2Ausgewaehlt
+
+# Von der Position des Markierers aus, werden alle Spieler die sich auf der Plattform befinden gezählt und die Spieler bekommen ein Etikett.
+execute at @e[type=minecraft:marker,tag=EtiManSV.2Wartesaal,sort=nearest,limit=1] store result score VarManSV.2Wartende PZManSV.2Wert positioned ~-5 ~ ~-5 run tag @a[dx=9,dy=9,dz=9] add EtiManSV.2AufPlattform
+
+# Alle Spieler auf der Plattform bekommen den Zählerstand in der Nachricht angezeigt.
+title @a[tag=EtiManSV.2AufPlattform] actionbar ["",{"score":{"name":"VarManSV.2Beginnen","objective":"PZManSV.2Wert"},"color":"dark_purple","bold":true}]
+
+# Wenn die Beginnen-Variable bei null angekommen ist, wird vom Markierer aus die Mannschafts-Funktion geladen.
+execute if score VarManSV.2Beginnen PZManSV.2Wert matches ..0 if score VarManSV.2Wartende PZManSV.2Wert matches 1.. as @e[type=minecraft:marker,tag=EtiManSV.2Wartesaal,sort=nearest,limit=1] at @s run function mannschaftsverteiler:v2mannschaft
+
+# Alle Spieler die nicht mehr auf der Plattform sind, bekommen ihren Helm entfernt und werden aus der Mannschaft geworfen.
+execute as @a[tag=!EtiManSV.2AufPlattform,scores={PZManSV.2Wert=1..}] store success score @s PZManSV.2Wert run item replace entity @s[nbt={Inventory:[{Slot:103b,components:{"minecraft:custom_data":{EigManSV.2Alle:true} } } ] }] armor.head with minecraft:air
+team leave @a[tag=!EtiManSV.2AufPlattform,scores={PZManSV.2Wert=1..},team=!]
+
+# Ebenso wird das Etikett entfernt.
+tag @a[tag=EtiManSV.2AufPlattform] remove EtiManSV.2AufPlattform
+
+# Jeden Sekunde (20 Ticks) werden einmal alle darunter liegenden Befehle ausgeführt. Beim Zurücksetzen wird der Wert der Beginnen-Variable entweder auf 15 gesetzt oder um eins reduziert, wenn wartende Spieler vorhanden sind.
+scoreboard players add #VarManSV.2Tick PZManSV.2Wert 1
+execute if score #VarManSV.2Tick PZManSV.2Wert matches 1..19 run return 0
+scoreboard players set #VarManSV.2Tick PZManSV.2Wert 0
+
+execute if score VarManSV.2Wartende PZManSV.2Wert matches 0 run scoreboard players set VarManSV.2Beginnen PZManSV.2Wert 15
+execute if score VarManSV.2Wartende PZManSV.2Wert matches 1.. run scoreboard players remove VarManSV.2Beginnen PZManSV.2Wert 1

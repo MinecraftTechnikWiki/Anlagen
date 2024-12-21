@@ -2,20 +2,18 @@
 scoreboard objectives add PZBestLi.1Ausl trigger ["Bestenliste.1: ",{"text":"Auslöser für Nachrichten","bold":true}]
 scoreboard objectives add PZBestLi.1Wert dummy ["Bestenliste.1: ",{"text":"Punktestände der Spieler","bold":true}]
 
-# Eine Variable und eine Konstante werden gesetzt.
+# Die Variable für die maximlae Anzahl an Plätzen in der Bestenliste, wird gesetzt.
 scoreboard players set VarBestLi.1Max PZBestLi.1Wert 5
-scoreboard players set KonstBestLi.1HUNDERT PZBestLi.1Wert 100
 
 # Alle Spieler im Umkreis von 15 Blöcken erhalten den Wert eins und ein Etikett.
 scoreboard players add @a[distance=..15] PZBestLi.1Wert 1
 tag @a[distance=..15] add EtiBestLi.1Mitspieler
 
 # Spieler im Umkreis von 15 Blöcken erhalten einen Rüstungsständer der die Bestenliste ermöglicht.
-give @a[distance=..15] minecraft:armor_stand{EigBestLi.1Alle:true,EigBestLi.1Tafel:true,Enchantments:[{id:-1}],display:{Name:'{"text":"Bestenliste","color":"red","bold":true}',Lore:['"Wähle den Rüstungsständer aus"','"um die Einstellungs-"','"Optionen anzeigen zu lassen."'] },EntityTag:{Small:true,Invisible:true,NoGravity:true,CustomNameVisible:true,CustomName:'{"text":"Bestenliste","color":"red","bold":true}',Tags:["EtiBestLi.1Alle","EtiBestLi.1Tafel","EtiBestLi.1TafelErstellen"] } }
+give @a[distance=..15] minecraft:armor_stand[minecraft:entity_data={CustomName:'{"text":"Bestenliste","color":"red","bold":true}',CustomNameVisible:true,Invisible:true,NoGravity:true,Small:true,Tags:["EtiBestLi.1Alle","EtiBestLi.1Tafel","EtiBestLi.1Erstellen"],id:"minecraft:armor_stand"},minecraft:lore=['"Wähle den Rüstungsständer aus"','"um die Einstellungs-"','"Optionen anzeigen zu lassen."'],minecraft:custom_name='{"text":"Bestenliste","color":"red","bold":true}',minecraft:custom_data={EigBestLi.1Alle:true,EigBestLi.1Tafel:true},minecraft:enchantment_glint_override=true]
 
-# Spieler im Umkreis von 15 Blöcken erhalten einen Rüstungsständer mit dem man weitere Mitspieler erzeugen kann.
-give @a[distance=..15] minecraft:armor_stand{EigBestLi.1Alle:true,Enchantments:[{id:-1}],display:{Name:'{"text":"Mitspieler","color":"gold","bold":true}',Lore:['"Platziere den Rüstungsständer"','"um die weitere"','"Mitspieler zu erzeugen."'] },EntityTag:{Small:true,NoGravity:true,CustomNameVisible:true,CustomName:'{"text":"Mitspieler","color":"gold","bold":true}',Tags:["EtiBestLi.1Alle","EtiBestLi.1Mitspieler","EtiBestLi.1Name"] } }
+# Spieler im Umkreis von 15 Blöcken erhalten einen Rüstungsständer mit dem man Mitspieler-Rüstungsständer erzeugen kann.
+give @a[distance=..15] minecraft:armor_stand[minecraft:entity_data={CustomName:'{"text":"Mitspieler","color":"gold","bold":true}',CustomNameVisible:true,NoGravity:true,Small:true,Tags:["EtiBestLi.1Alle","EtiBestLi.1Mitspieler","EtiBestLi.1Name"],id:"minecraft:armor_stand"},minecraft:lore=['"Platziere den Rüstungsständer"','"um die weitere"','"Mitspieler zu erzeugen."'],minecraft:custom_name='{"text":"Mitspieler","color":"gold","bold":true}',minecraft:custom_data={EigBestLi.1Alle:true},minecraft:enchantment_glint_override=true]
 
-# Es wird ein Markierer erzeugt, an dessen Stelle ein Schild positioniert wird, mit welchen man die Namen übertragen kann.
-summon minecraft:marker ~ ~1 ~ {Tags:["EtiBestLi.1Alle","EtiBestLi.1Schild"]}
-execute at @e[type=minecraft:marker,tag=EtiBestLi.1Schild] run setblock ~ ~ ~ minecraft:oak_sign[rotation=12] replace
+# Ein Textdarsteller wird erzeugt um mit dessen Hilfe die Namen der Mitspieler-Rüstungsständer zu generieren.
+summon minecraft:text_display ~ ~1 ~ {billboard:"center",text:'""',Tags:["EtiBestLi.1Alle","EtiBestLi.1Text"]}

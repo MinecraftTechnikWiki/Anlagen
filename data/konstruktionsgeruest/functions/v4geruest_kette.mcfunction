@@ -10,7 +10,7 @@ execute store result block ~ ~ ~ sizeY int 1 run scoreboard players add VarKonG.
 execute store result block ~ ~ ~ sizeZ int 1 run scoreboard players get VarKonG.4Runter PZKonG.4Wert
 
 # Der Ladeblock wird gesetzt. Hierbei besitzt er schon manche Grunddaten.
-setblock ~ ~ ~1 minecraft:structure_block{mode:"LOAD",rotation:"CLOCKWISE_90",mirror:"LEFT_RIGHT",posX:0,posY:1,posZ:-7,name:"konstruktionsgeruest:v4volumen"} replace
+setblock ~ ~ ~1 minecraft:structure_block{mode:"LOAD",ignoreEntities:true,rotation:"CLOCKWISE_90",mirror:"LEFT_RIGHT",posX:0,posY:1,posZ:-7,name:"konstruktionsgeruest:v4volumen"} replace
 
 # Der Ladeblock bekommt anschließend die X- und Z-Position abhängig der Variablen gesetzt.
 execute store result block ~ ~ ~1 posX int -1 run scoreboard players remove VarKonG.4Runter PZKonG.4Wert 1

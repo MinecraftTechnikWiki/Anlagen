@@ -5,6 +5,6 @@ scoreboard objectives remove PZStaMa.4Wert
 tag @a[tag=EtiStaMa.4Auswahl] remove EtiStaMa.4Auswahl
 
 # Die Rüstungsständer werden aus dem Inventar gelöscht, sowie auf dem Boden als Drop und Objekt.
-clear @a minecraft:armor_stand{EigStaMa.4Alle:true}
-tag @e[type=minecraft:item,nbt={Item:{tag:{EigStaMa.4Alle:true} } }] add EtiStaMa.4Alle
+clear @a minecraft:armor_stand[minecraft:custom_data~{EigStaMa.4Alle:true}]
+execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{EigStaMa.4Alle:true}] run kill @s
 kill @e[tag=EtiStaMa.4Alle]

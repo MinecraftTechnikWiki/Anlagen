@@ -13,5 +13,5 @@ team modify TMManSV.1Team1 friendlyFire false
 team modify TMManSV.1Team2 friendlyFire false
 
 # Es wird ein Markierer erzeugt, an dessen Stelle ein grauer Betonboden gesetzt wird.
-summon minecraft:marker ~-10 ~ ~ {Tags:["EtiManSV.1Alle","EtiManSV.1Plattform"]}
-execute at @e[type=minecraft:marker,tag=EtiManSV.1Plattform] run fill ~-5 ~ ~-5 ~5 ~ ~5 minecraft:gray_concrete replace
+summon minecraft:marker ~-10 ~ ~ {Tags:["EtiManSV.1Alle","EtiManSV.1Wartesaal"]}
+execute at @e[type=minecraft:marker,tag=EtiManSV.1Wartesaal] run fill ~-5 ~ ~-5 ~5 ~ ~5 minecraft:gray_concrete replace

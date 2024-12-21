@@ -1,6 +1,10 @@
 # Eine 4x4-Quarzfläche wird immer erzeugt.
 fill ~ ~ ~ ~3 ~ ~3 minecraft:quartz_block replace
 
+# Objekte die per Konstruktionsblock kopiert werden, werden bei jedem Aufruf erneut gelöscht, damit sie nicht sich rasant vervielfältigen.
+execute if entity @s[tag=!EtiKonG.4Spiegel] if score VarKonG.4Laenge PZKonG.4Wert >= VarKonG.4Haelfte PZKonG.4Wert run kill @e[type=!minecraft:player,tag=!EtiKonG.4Geruest,dx=3,dy=47,dz=3]
+execute if score VarKonG.4Breite PZKonG.4Wert >= VarKonG.4Haelfte PZKonG.4Wert run kill @e[type=!minecraft:player,tag=!EtiKonG.4Geruest,dx=3,dy=47,dz=3]
+
 # Wenn sich diese Funktion im ersten Quadranten aufhält, wird der Boden aus blauer Keramik erzeugt.
 execute if score VarKonG.4Breite PZKonG.4Wert < VarKonG.4Haelfte PZKonG.4Wert if score VarKonG.4Laenge PZKonG.4Wert < VarKonG.4Haelfte PZKonG.4Wert run fill ~ ~ ~ ~3 ~ ~3 minecraft:blue_terracotta replace
 
