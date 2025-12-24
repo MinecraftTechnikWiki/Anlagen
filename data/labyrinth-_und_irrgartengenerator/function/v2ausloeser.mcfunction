@@ -1,0 +1,12 @@
+# Wenn der Spieler einen Auslöser-Wert besitzt, wird die Breiten- oder Längen-Variable um eins erhöht oder verringert.
+execute if entity @s[scores={PZLaUIr.2Gross=1}] if score VarLaUIr.2Breite PZLaUIr.2Gross matches ..127 run scoreboard players add VarLaUIr.2Breite PZLaUIr.2Gross 1
+execute if entity @s[scores={PZLaUIr.2Gross=-1}] if score VarLaUIr.2Breite PZLaUIr.2Gross matches 4.. run scoreboard players remove VarLaUIr.2Breite PZLaUIr.2Gross 1
+execute if entity @s[scores={PZLaUIr.2Gross=2}] if score VarLaUIr.2Laenge PZLaUIr.2Gross matches ..127 run scoreboard players add VarLaUIr.2Laenge PZLaUIr.2Gross 1
+execute if entity @s[scores={PZLaUIr.2Gross=-2}] if score VarLaUIr.2Laenge PZLaUIr.2Gross matches 4.. run scoreboard players remove VarLaUIr.2Laenge PZLaUIr.2Gross 1
+
+# Dem Spieler wird eine tellraw-Nachricht gesendet. Diese ermöglicht es die Optionen für Breite und Länge des Irrgartens einzustellen.
+tellraw @s ["Labyrinth- und Irrgartengenerator.2:\n",{text:"breite = ",bold:true},{text:"breite + 1",color:"gray",bold:true,underlined:true,hover_event:{action:"show_text",value:{text:"Tippe für die Breite + 1"} },click_event:{action:"run_command",command:"/trigger PZLaUIr.2Gross set 1"},bold:true},"\n",{text:"breite = ",bold:true},{text:"breite - 1",color:"gray",bold:true,underlined:true,hover_event:{action:"show_text",value:{text:"Tippe für die Breite - 1"} },click_event:{action:"run_command",command:"/trigger PZLaUIr.2Gross set -1"},bold:true},"\n",{text:"breite == ",bold:true},{score:{name:"VarLaUIr.2Breite",objective:"PZLaUIr.2Gross"},color:"dark_purple",bold:true},"\n",{text:"laenge = ",bold:true},{text:"laenge + 1",color:"gray",bold:true,underlined:true,hover_event:{action:"show_text",value:{text:"Tippe für die Länge + 1"} },click_event:{action:"run_command",command:"/trigger PZLaUIr.2Gross set 2"},bold:true},"\n",{text:"laenge = ",bold:true},{text:"laenge - 1",color:"gray",bold:true,underlined:true,hover_event:{action:"show_text",value:{text:"Tippe für die Länge - 1"} },click_event:{action:"run_command",command:"/trigger PZLaUIr.2Gross set -2"} },"\n",{text:"laenge == ",bold:true},{score:{name:"VarLaUIr.2Laenge",objective:"PZLaUIr.2Gross"},color:"dark_purple",bold:true}]
+
+# Der Spieler erhält die Berechtigung den Auslöser zu aktivieren und sein Wert wird auf null gesetzt.
+scoreboard players enable @s PZLaUIr.2Gross
+scoreboard players set @s PZLaUIr.2Gross 0
