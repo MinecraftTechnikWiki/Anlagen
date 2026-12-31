@@ -12,7 +12,7 @@ execute if entity @p[scores={PZMehrfA.1Klick=1..}] store result score VarMehrfA.
 execute as @a[scores={PZMehrfA.1Klick=1..}] at @s positioned ^ ^ ^2 if entity @n[distance=..2,type=minecraft:armor_stand,tag=EtiMehrfA.1Angeklickt] run tellraw @s ["Mehrfachauswahl.1:\n",{text:"schalter == ",bold:true},{text:"wahr",color:"green",bold:true},"\n",{text:"anzahl == ",bold:true},{score:{name:"VarMehrfA.1Anzahl",objective:"PZMehrfA.1Klick"},color:"dark_purple",bold:true}]
 
 # Die angeklickten Schaltflächen erzeugen weiße Partikel und besitzen den Leuchten-Effekt.
-execute at @e[type=minecraft:armor_stand,tag=EtiMehrfA.1Angeklickt] run particle minecraft:block{block_state:{Name:"minecraft:white_concrete"} } ~ ~1.1 ~ 0 0 0 0.1 1 normal @a[distance=..25]
+execute at @e[type=minecraft:armor_stand,tag=EtiMehrfA.1Angeklickt] run particle minecraft:block{block_state:{id:"minecraft:white_concrete"} } ~ ~1.1 ~ 0 0 0 0.1 1 normal @a[distance=..25]
 effect give @e[type=minecraft:armor_stand,tag=EtiMehrfA.1Angeklickt] minecraft:glowing 1 1 false
 
 # Spieler die Dorfbewohner angeklickt haben, erhalten wieder den Wert null.

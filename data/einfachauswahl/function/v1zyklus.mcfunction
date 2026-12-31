@@ -13,7 +13,7 @@ execute at @a[scores={PZEinfA.1Klick=1..}] positioned ^ ^ ^2 run tag @n[distance
 execute as @a[scores={PZEinfA.1Klick=1..}] at @s positioned ^ ^ ^2 if entity @n[distance=..2,type=minecraft:armor_stand,tag=EtiEinfA.1Angeklickt] run tellraw @s ["Einfachauswahl.1:\n",{text:"schalter == ",bold:true},{text:"wahr",color:"green",bold:true}]
 
 # Der angeklickte Rüstungsständer besitzt ein Etikett an dem er erkannt wird und er erzeugt weiße Partikeln und den Leuchten-Effekt.
-execute at @e[type=minecraft:armor_stand,tag=EtiEinfA.1Angeklickt] run particle minecraft:block{block_state:{Name:"minecraft:white_concrete"} } ~ ~1.1 ~ 0 0 0 0.1 1 normal @a[distance=..25]
+execute at @e[type=minecraft:armor_stand,tag=EtiEinfA.1Angeklickt] run particle minecraft:block{block_state:{id:"minecraft:white_concrete"} } ~ ~1.1 ~ 0 0 0 0.1 1 normal @a[distance=..25]
 effect give @e[type=minecraft:armor_stand,tag=EtiEinfA.1Angeklickt] minecraft:glowing 1 1 false
 
 # Spieler die einen Dorfbewohner angeklickt haben werden wieder auf den Wert null gesetzt.

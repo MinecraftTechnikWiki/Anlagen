@@ -2,7 +2,7 @@
 scoreboard objectives add PZTagZWS.3Wert trigger ["Tageszeitwandler und -sensor.3: ",{text:"Wert der Variablen",bold:true}]
 
 # Die Variablen werden gesetzt und dabei wird die Zeit-Variable direkt durch die aktuelle Tageszeit definiert
-execute store result score VarTagZWS.3Zeit PZTagZWS.3Wert run time query daytime
+execute store result score VarTagZWS.3Zeit PZTagZWS.3Wert run time query minecraft:day
 scoreboard players set VarTagZWS.3Schnelligkeit PZTagZWS.3Wert 1
 
 # Spielern im Umkreis von 15 Metern wird ein Rüstungsständer und mehrere Uhren ins Inventar gegeben
